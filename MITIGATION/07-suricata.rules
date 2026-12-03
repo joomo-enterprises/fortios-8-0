@@ -1,0 +1,55 @@
+# Example Suricata heuristics for FortiOS WAD proxy exposure
+#
+# LABEL: HEURISTIC. These are not CVE signatures. CVE-2026-126258 is a stack
+# overflow in a C parser; a carefully sized request will not look anomalous on
+# the wire. These rules catch crude fuzzing, malformed requests and floods.
+#
+# Tune ports to the deployment. 8080 is the FortiOS explicit-proxy default, but
+# the actual port is whatever `config web-proxy explicit` says.
+#
+# Run in alert mode first, baseline for a week, then decide what to drop.
+
+# 1. Oversized HTTP request line to an explicit-proxy port.
+alert http any any -> any 8080 ( \
+  msg:"OWLMAN FortiOS WAD explicit proxy oversized HTTP request line (heuristic)"; \
+  flow:to_server,established; \
+  http.request_line; pcre:"/^[^\r\n]{4096,}/"; \
+  classtype:attempted-dos; sid:2026126801; rev:1;)
+
+# 2. Control characters in the request line — malformed parser input.
+alert http any any -> any 8080 ( \
+  msg:"OWLMAN FortiOS WAD proxy control characters in HTTP request line (heuristic)"; \
+  flow:to_server,established; \
+  http.request_line; pcre:"/[\x00-\x08\x0b\x0c\x0e-\x1f]/"; \
+  classtype:attempted-dos; sid:2026126802; rev:1;)
+
+# 3. Abnormally long single HTTP header line.
+alert http any any -> any 8080 ( \
+  msg:"OWLMAN FortiOS WAD proxy oversized HTTP header line (heuristic)"; \
+  flow:to_server,established; \
+  http.header; pcre:"/^[^\r\n]{2048,}\r\n/m"; \
+  classtype:attempted-dos; sid:2026126803; rev:1;)
+
+# 4. Connection flood against a proxy port from one source.
+alert tcp any any -> any 8080 ( \
+  msg:"OWLMAN FortiOS WAD proxy connection flood (heuristic)"; \
+  flow:to_server; flags:S; \
+  threshold:type both, track by_src, count 100, seconds 10; \
+  classtype:attempted-dos; sid:2026126804; rev:1;)
+
+# 5. Inbound connection to a proxy port from the external network.
+#    This is a deployment policy check, not a vulnerability signature.
+#    Comment it out if the proxy is intentionally internet-facing.
+alert tcp $EXTERNAL_NET any -> $HOME_NET 8080 ( \
+  msg:"OWLMAN FortiOS explicit proxy port reachable from external network (policy)"; \
+  flow:to_server; flags:S; \
+  classtype:policy-violation; sid:2026126805; rev:1;)
+
+# 6. HTTP request to a ZTNA access-proxy VIP with an absolute-form URI.
+#    Legitimate proxies use absolute-form; direct-to-origin traffic should not.
+#    Adjust the home network and port to the published access proxy.
+# alert http $EXTERNAL_NET any -> $HOME_NET 443 ( \
+#   msg:"OWLMAN FortiOS ZTNA access proxy absolute-form request from external (heuristic)"; \
+#   flow:to_server,established; \
+#   http.request_line; pcre:"/^[A-Z]+ https?:\/\//"; \
+#   classtype:policy-violation; sid:2026126806; rev:1;)
