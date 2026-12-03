@@ -78,8 +78,15 @@ NetScaler series, so the download item must carry `series: fortios-part-`.
   NetScaler series. Dir item `series: fortios-part-`.
 - Ingest: `build-ingest.py` emits the mongosh payload; two figures per article
   (labeled hero top, unlabeled companion before the closing Next).
-- GitHub: `github.com/joomo-enterprises/fortios-8-0`, release **v1.0.0**
-  with `fortios-8-0-docs.zip` (README + parts + MITIGATION).
-- Download item: kind `download`, title "Fortinet FortiOS 8.0 — documentation
-  set", slug `fortios-8-0-vulnerabilities-documentation-set`, version v1.0.0,
-  author "Site Admin".
+- Published live **2026-12-04**: 10 articles under
+  `https://owlman.info/article/security-appliances/fortios-part-0N-*`, two
+  figures each, images 200 at root and `v1/`, sitemap carries all 10.
+- GitHub: `github.com/joomo-enterprises/fortios-8-0`, release **v1.0.0**,
+  asset `fortios-8-0-docs.zip` — 1,149,773 bytes, 47 files, SHA-256
+  `61d516a4f3756b7d527822711d68fa2411e68bcb0d1fba771f63643b33de6858`
+  (README + parts + MITIGATION + both image sets + generators).
+- Download item: `6b11d8bab454e02b4df620a6` — kind `download`,
+  title "Fortinet FortiOS 8.0 — documentation set", slug
+  `fortios-8-0-vulnerabilities-documentation-set`, version v1.0.0,
+  filesize 1.1 MB, author "Site Admin"; item page 200 with the support widget,
+  exactly one module per article.
