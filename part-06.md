@@ -28,7 +28,7 @@ Fortinet published the November 2026 advisories on **10 November**, about three 
 
 Sector reporting in November 2026 described multiple vulnerabilities across Fortinet platforms — **FortiOS, FortiManager, FortiAnalyzer and FortiSandbox** — covering **SQL injection, path traversal, authentication bypass and command injection** in public-facing applications. Those four labels are documented as categories. The individual CVE-to-mechanism mapping behind each label was not retrieved for this series, so it is not asserted here.
 
-The fleet manager matters as much as the firewall. **CVE-2026-126261** (FG-IR-26-275) is an authorisation flaw in FGFM, the protocol FortiGates use to talk to FortiManager. Reporting scores it **9.0**, network-reachable and pre-authentication, with fixes in FortiManager 7.2.9, 7.4.6, 7.6.8 and 8.0.1. A separate dmserver flaw, **CVE-2026-126229** (FG-IR-26-244), is scored **9.1** and needs an authenticated administrator but crosses VDOM boundaries.
+The fleet manager matters as much as the firewall. **CVE-2026-126261** (FG-IR-26-275) is an authorisation flaw in FGFM, the protocol FortiGates use to talk to FortiManager. Reporting scores it **9.0**, network-reachable and pre-authentication, with fixes in FortiManager 7.2.9, 7.4.6, 7.6.8 and 8.0.1. Sector reporting also describes a dmserver flaw, **CVE-2026-126229** (FG-IR-26-244), scored **9.1**; it needs an authenticated administrator but crosses VDOM boundaries.
 
 ## Why "smaller" is the wrong word
 
